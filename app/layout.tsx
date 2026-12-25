@@ -1,34 +1,70 @@
-import type { Metadata } from "next";
-import { Syne, Outfit, Space_Grotesk } from "next/font/google";
-import "./globals.css";
-import CursorGlow from "@/components/shared/CursorGlow";
-import SmoothScroll from "@/components/providers/SmoothScroll";
-import ScrollProgress from "@/components/ui/ScrollProgress";
+import type { Metadata } from 'next';
+import { Plus_Jakarta_Sans, Inter, JetBrains_Mono } from 'next/font/google';
+import './globals.css';
+import CursorGlow from '@/components/shared/CursorGlow';
+import SmoothScroll from '@/components/providers/SmoothScroll';
 
-const syne = Syne({
-  subsets: ["latin"],
-  weight: ["400", "700", "800"],
-  variable: "--font-syne",
-  display: "swap",
+const plusJakartaSans = Plus_Jakarta_Sans({
+  subsets: ['latin'],
+  weight: ['500', '600', '700'],
+  variable: '--font-jakarta',
+  display: 'swap',
 });
 
-const outfit = Outfit({
-  subsets: ["latin"],
-  weight: ["300", "400", "500", "600"],
-  variable: "--font-outfit",
-  display: "swap",
+const inter = Inter({
+  subsets: ['latin'],
+  weight: ['400', '500'],
+  variable: '--font-inter',
+  display: 'swap',
 });
 
-const spaceGrotesk = Space_Grotesk({
-  subsets: ["latin"],
-  weight: ["400", "500", "700"],
-  variable: "--font-space-grotesk",
-  display: "swap",
+const jetbrainsMono = JetBrains_Mono({
+  subsets: ['latin'],
+  weight: ['400', '500'],
+  variable: '--font-jetbrains-mono',
+  display: 'swap',
 });
 
 export const metadata: Metadata = {
-  title: "Ather Labs — AI Apps & Web Development Studio",
-  description: "We build AI-powered apps and world-class websites for ambitious brands.",
+  metadataBase: new URL('https://ather-labs.vercel.app'),
+  title: {
+    default: 'Ather Labs — Android Apps, AI Systems & Flagship Websites',
+    template: '%s | Ather Labs',
+  },
+  description:
+    'Ather Labs is a product engineering studio building custom Android apps, automated AI workflows, and high-converting websites for ambitious businesses and founders.',
+  keywords: [
+    'Ather Labs',
+    'Android app development',
+    'AI automation studio',
+    'Next.js web development',
+    'product engineering studio',
+    'India software studio',
+  ],
+  authors: [{ name: 'Ather Labs' }],
+  alternates: {
+    canonical: '/',
+  },
+  openGraph: {
+    type: 'website',
+    locale: 'en_IN',
+    url: 'https://ather-labs.vercel.app',
+    siteName: 'Ather Labs',
+    title: 'Ather Labs — Android Apps, AI Systems & Flagship Websites',
+    description:
+      'Product engineering studio building custom Android apps, automated AI workflows, and high-converting websites.',
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Ather Labs — Android Apps, AI Systems & Flagship Websites',
+    description:
+      'Product engineering studio building custom Android apps, automated AI workflows, and high-converting websites.',
+  },
+  icons: {
+    icon: [{ url: '/favicon.ico' }],
+    shortcut: '/favicon.ico',
+    apple: [{ url: '/favicon.ico' }],
+  },
 };
 
 export default function RootLayout({
@@ -39,10 +75,9 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${syne.variable} ${outfit.variable} ${spaceGrotesk.variable}`}
+      className={`${plusJakartaSans.variable} ${inter.variable} ${jetbrainsMono.variable}`}
     >
-      <body className="bg-ather-black text-ather-white antialiased overflow-x-hidden font-body">
-        <ScrollProgress />
+      <body className="bg-[#060608] text-[#F5F5F7] antialiased overflow-x-clip font-body">
         <SmoothScroll>
           <CursorGlow />
           <div className="relative min-h-screen flex flex-col">
@@ -53,4 +88,3 @@ export default function RootLayout({
     </html>
   );
 }
-

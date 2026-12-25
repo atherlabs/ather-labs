@@ -2,186 +2,177 @@
 
 import React from 'react';
 import Image from 'next/image';
-import { motion } from 'framer-motion';
+import { Bot, Box, Globe, Palette, Smartphone, Zap } from 'lucide-react';
 import Reveal from '@/components/shared/Reveal';
 
 const services = [
   {
     number: '01',
-    icon: '🤖',
+    icon: Bot,
     title: 'AI Applications',
     description:
-      'Custom LLM integrations, intelligent agents, and machine learning solutions tailored to automate complex workflows and drive innovation.',
-    bullets: [
-      'LLM integrations',
-      'AI agents & workflows',
-      'Custom RAG systems',
-      'Model fine-tuning',
-    ],
+      'Custom LLM integrations, intelligent agents, and RAG pipelines engineered to automate workflows.',
+    tags: ['LLM Agents', 'Custom RAG', 'Automation'],
     image: '/services/service-1.jpg',
   },
   {
     number: '02',
-    icon: '🌐',
+    icon: Globe,
     title: 'Web Development',
     description:
-      'High-performance, ultra-fast web applications built with Next.js, React, and modern full-stack architectures engineered for scale.',
-    bullets: [
-      'Next.js & React',
-      'Full-stack apps',
-      'API development',
-      'Performance-optimized',
-    ],
+      'High-speed Next.js and React platforms built for conversion, Core Web Vitals, and scale.',
+    tags: ['Next.js & React', 'Full-Stack', '99+ Speed'],
     image: '/services/service-2.jpg',
   },
   {
     number: '03',
-    icon: '📱',
+    icon: Smartphone,
     title: 'Mobile Apps',
     description:
-      'Native and cross-platform mobile experiences designed for speed, fluid touch interaction, and reliable offline capability.',
-    bullets: [
-      'iOS & Android',
-      'React Native',
-      'Offline-first',
-      'Push notifications',
-    ],
+      'Native-feeling Android and cross-platform apps with offline sync and Play Store deployment.',
+    tags: ['Android Native', 'React Native', 'Offline Sync'],
     image: '/services/service-3.jpg',
   },
   {
     number: '04',
-    icon: '🎨',
+    icon: Palette,
     title: 'UI/UX Design',
     description:
-      'User-centric interface design systems, interactive prototypes, and futuristic visual identities that captivate and convert.',
-    bullets: [
-      'Design systems',
-      'Interactive prototypes',
-      'Brand identity',
-      'Motion design',
-    ],
+      'Minimalist interface systems, interactive prototypes, and high-contrast product identities.',
+    tags: ['Design Systems', 'Prototypes', 'Brand UI'],
     image: '/services/service-4.jpg',
   },
   {
     number: '05',
-    icon: '🚀',
+    icon: Box,
     title: '3D Experiences',
     description:
-      'Immersive WebGL and Three.js interactive 3D graphics, dynamic digital assets, and real-time canvas animations.',
-    bullets: [
-      'WebGL & Three.js',
-      'Interactive 3D scenes',
-      'Product visualizations',
-      'Real-time canvas',
-    ],
+      'Interactive WebGL and Three.js product showcases engineered to stay responsive on mobile.',
+    tags: ['WebGL', 'Three.js', '3D Launches'],
     image: '/services/service-5.jpg',
   },
   {
     number: '06',
-    icon: '⚡',
+    icon: Zap,
     title: 'Automation & APIs',
     description:
-      'Robust backend infrastructure, microservices, GraphQL/REST APIs, and automated event pipelines for seamless data flow.',
-    bullets: [
-      'Backend infrastructure',
-      'Microservices',
-      'REST & GraphQL',
-      'Event pipelines',
-    ],
+      'Resilient backend services, WhatsApp/CRM webhooks, and real-time event pipelines.',
+    tags: ['REST & GraphQL', 'Webhooks', 'Cloud Sync'],
     image: '/services/service-6.jpg',
   },
 ];
 
 export default function Services() {
-  return (
-    <section id="services" className="relative py-20 md:py-32 px-6 md:px-16">
-      {/* Subtle radial gradient background */}
-      <div className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_top,rgba(0,229,255,0.08),transparent_60%)] pointer-events-none" />
+  const handleCardMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
+    const rect = e.currentTarget.getBoundingClientRect();
+    e.currentTarget.style.setProperty('--mouse-x', `${e.clientX - rect.left}px`);
+    e.currentTarget.style.setProperty('--mouse-y', `${e.clientY - rect.top}px`);
+  };
 
+  return (
+    <section
+      id="services"
+      className="relative z-10 scroll-mt-24 pt-20 pb-20 md:pt-28 md:pb-28 px-5 sm:px-6 lg:px-8"
+    >
       <div className="max-w-7xl mx-auto">
-        {/* Header Section */}
+        {/* Header */}
         <Reveal>
-          <div className="text-center">
-            <p className="font-mono text-xs uppercase tracking-widest text-ather-cyan mb-4">
-              ● SERVICES
+          <div className="max-w-2xl">
+            <p className="font-mono text-xs uppercase tracking-[0.16em] text-[#4F7DF3] mb-3">
+              CAPABILITIES
             </p>
-            <h2 className="font-heading font-extrabold text-4xl md:text-6xl tracking-tight text-white mb-4">
-              Services Built for the Future
+            <h2 className="font-heading font-semibold text-3xl sm:text-4xl tracking-tight text-[#F5F5F7]">
+              End-to-end engineering, built to convert.
             </h2>
-            <p className="font-body text-white/60 max-w-2xl mx-auto text-sm sm:text-base mb-12 md:mb-16">
-              From AI-powered applications to pixel-perfect websites — we ship products that scale.
+            <p className="font-body text-sm sm:text-base text-[#8A8F98] mt-3 leading-relaxed">
+              From custom Android apps and AI automation to flagship web and 3D experiences—engineered under one roof.
             </p>
           </div>
         </Reveal>
 
-        {/* Services Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {services.map((service, index) => (
-            <motion.div
-              key={service.number}
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.5, delay: index * 0.1 }}
-              className="relative h-[420px] md:h-[500px] rounded-2xl overflow-hidden group cursor-pointer border border-white/10 transition-all duration-300 hover:border-ather-cyan/40 hover:-translate-y-1 glass-panel"
-            >
-              {/* Corner Markers */}
-              <div className="absolute top-3 right-3 w-2 h-2 border-t border-r border-ather-cyan/40 z-20" />
-              <div className="absolute bottom-3 left-3 w-2 h-2 border-b border-l border-ather-cyan/40 z-20" />
-
-              {/* Background Image */}
-              <Image
-                src={service.image}
-                alt={service.title}
-                fill
-                loading="lazy"
-                sizes="(max-width: 768px) 100vw, 33vw"
-                className="object-cover transition-transform duration-700 group-hover:scale-110"
-              />
-
-              {/* Gradient Overlay */}
-              <div className="absolute inset-0 bg-gradient-to-t from-black via-black/75 to-transparent" />
-
-              {/* Content */}
-              <div className="absolute bottom-0 inset-x-0 p-6 z-10 flex flex-col justify-end">
-                <div className="flex items-center justify-between mb-3">
-                  <span className="text-3xl select-none">{service.icon}</span>
-                  <span className="font-mono text-xs text-ather-cyan">
-                    {service.number}
-                  </span>
-                </div>
-                <h3 className="font-heading font-bold text-2xl text-white mb-2">
-                  {service.title}
-                </h3>
-                <p className="font-body text-sm text-white/60 leading-relaxed">
-                  {service.description}
-                </p>
-
-                {/* Feature Bullet List */}
-                <ul className="font-body text-sm text-white/50 space-y-1 mt-3">
-                  {service.bullets.map((bullet) => (
-                    <li key={bullet} className="flex items-center gap-2">
-                      <span className="text-ather-cyan/70">•</span>
-                      <span>{bullet}</span>
-                    </li>
-                  ))}
-                </ul>
-
-                {/* Learn More Link */}
-                <a
-                  href="#contact"
-                  className="font-mono text-xs uppercase tracking-widest text-ather-cyan mt-4 inline-flex items-center gap-1 group-hover:gap-2 transition-all"
+        {/* Living 6-Card Cinematic Glass-Image Grid */}
+        <Reveal delay={0.06}>
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mt-12">
+            {services.map((service) => {
+              const Icon = service.icon;
+              return (
+                <div
+                  key={service.number}
+                  onMouseMove={handleCardMouseMove}
+                  className="group relative min-h-[380px] sm:min-h-[410px] rounded-2xl overflow-hidden border border-white/[0.10] hover:border-white/[0.24] bg-[#0E1015] shadow-[0_18px_45px_-20px_rgba(0,0,0,0.9)] transition-colors duration-300 flex flex-col"
                 >
-                  Learn More &rarr;
-                </a>
-              </div>
-            </motion.div>
-          ))}
-        </div>
+                  {/* Top-edge specular highlight */}
+                  <div
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-white/25 to-transparent z-30"
+                  />
+
+                  {/* Cursor-reactive subtle glow */}
+                  <div
+                    aria-hidden="true"
+                    className="spotlight-glow pointer-events-none absolute inset-0 transition-opacity duration-300 z-20"
+                    style={{
+                      background:
+                        'radial-gradient(360px circle at var(--mouse-x, 50%) var(--mouse-y, 50%), rgba(79, 125, 243, 0.14), transparent 60%)',
+                    }}
+                  />
+
+                  {/* Full-bleed background photography */}
+                  <Image
+                    src={service.image}
+                    alt={service.title}
+                    fill
+                    loading="lazy"
+                    decoding="async"
+                    sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                    className="object-cover transition-transform duration-500 ease-out md:group-hover:scale-[1.06]"
+                  />
+
+                  {/* Multi-stop cinematic dark gradient scrim */}
+                  <div
+                    aria-hidden="true"
+                    className="absolute inset-0 bg-gradient-to-t from-[#060608]/95 via-[#060608]/72 to-[#060608]/35 z-10"
+                  />
+
+                  {/* Card Content */}
+                  <div className="relative z-20 flex flex-col flex-1 p-6">
+                    {/* Top Row: Icon Badge & Number */}
+                    <div className="flex items-center justify-between gap-3">
+                      <span className="inline-flex items-center justify-center w-10 h-10 rounded-xl bg-[#060608]/65 backdrop-blur-md border border-white/[0.14] text-[#F5F5F7]">
+                        <Icon className="w-4 h-4 text-[#4F7DF3]" strokeWidth={1.5} />
+                      </span>
+                      <span className="font-mono text-[11px] text-[#F5F5F7]/75 bg-[#060608]/60 backdrop-blur-md border border-white/[0.1] rounded-full px-2.5 py-0.5">
+                        {service.number}
+                      </span>
+                    </div>
+
+                    {/* Foreground Copy & Evenly Pinned Micro-Tags */}
+                    <div className="mt-auto pt-16 flex flex-col">
+                      <h3 className="font-heading font-semibold text-xl sm:text-2xl text-[#F5F5F7] tracking-tight">
+                        {service.title}
+                      </h3>
+                      <p className="font-body text-sm text-[#F5F5F7]/75 mt-2 leading-relaxed line-clamp-2 min-h-[44px]">
+                        {service.description}
+                      </p>
+
+                      <div className="mt-5 pt-4 border-t border-white/[0.10] flex flex-wrap gap-1.5">
+                        {service.tags.map((tag) => (
+                          <span
+                            key={tag}
+                            className="font-mono text-[11px] text-[#F5F5F7]/80 bg-[#060608]/65 backdrop-blur-sm border border-white/[0.10] rounded-full px-2.5 py-1"
+                          >
+                            {tag}
+                          </span>
+                        ))}
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        </Reveal>
       </div>
     </section>
   );
 }
-
-
-

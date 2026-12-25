@@ -1,19 +1,20 @@
 'use client';
 
-import { motion, useScroll, useSpring } from 'framer-motion';
+import { motion, useReducedMotion, useScroll } from 'framer-motion';
 
 export default function ScrollProgress() {
   const { scrollYProgress } = useScroll();
-  const scaleX = useSpring(scrollYProgress, {
-    stiffness: 100,
-    damping: 30,
-    restDelta: 0.001,
-  });
+  const prefersReducedMotion = useReducedMotion();
+
+  if (prefersReducedMotion) {
+    return null;
+  }
 
   return (
     <motion.div
-      className="fixed top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-ather-cyan to-ather-purple origin-left z-[100]"
-      style={{ scaleX }}
+      aria-hidden="true"
+      className="absolute bottom-0 left-0 right-0 h-[2px] bg-gradient-to-r from-[#4F7DF3] to-[#93B4FF] origin-left pointer-events-none will-change-transform"
+      style={{ scaleX: scrollYProgress }}
     />
   );
 }
